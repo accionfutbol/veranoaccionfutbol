@@ -1101,12 +1101,12 @@ const secObs = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 ['info', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
 
-// Formulario de inscripción → planilla de Google (Apps Script)
+// Formulario de inscripción → almacenamiento privado en Vercel
 (function(){
     const form = document.getElementById('inscForm');
     if (!form) return;
-    // URL de la aplicación web de Apps Script (termina en /exec)
-    const SCRIPT_URL = '';
+    // Función de Vercel que guarda la inscripción
+    const SCRIPT_URL = '/api/inscripcion';
     const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfX8nu8ohchnwnDES3MwOAsI7-IgTJmYVytMG7_oT_Xd0zfBg/viewform';
     const otherWrap = document.getElementById('otherWrap');
     const otherInput = document.getElementById('f-otro');
