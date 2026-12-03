@@ -362,6 +362,34 @@
         .galeria-item:hover img { transform: scale(1.08); }
         .galeria-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 
+
+        /* ── INSTAGRAM ── */
+        .ig-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .ig-handle { display: inline-flex; align-items: center; gap: 10px; color: var(--rosa-light); font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+        .ig-handle i { font-size: 1.5rem; background: linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .ig-nav { display: flex; gap: 10px; }
+        .ig-arrow { width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: #fff; font-size: 1rem; cursor: pointer; transition: background .2s, border-color .2s; }
+        .ig-arrow:hover { background: var(--rosa); border-color: var(--rosa); }
+        .ig-track {
+            display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+            margin-top: 36px; padding: 6px 4px 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        }
+        .ig-track::-webkit-scrollbar { display: none; }
+        .ig-card {
+            flex: 0 0 min(340px, 86vw); scroll-snap-align: start; height: 600px;
+            border-radius: 18px; overflow: hidden; background: #fff;
+            border: 2px solid rgba(255,46,147,.35); box-shadow: 0 18px 44px rgba(0,0,0,.45);
+            transition: transform .3s, border-color .3s;
+        }
+        .ig-card:hover { transform: translateY(-4px); border-color: var(--rosa); }
+        .ig-card iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+        .ig-follow { display: inline-flex !important; align-items: center; justify-content: center; }
+        .ig-track { scroll-padding-left: 4px; }
+        .ig-dots { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+        .ig-dots i { width: 8px; height: 8px; border-radius: 50px; background: rgba(255,255,255,.25); transition: width .3s, background .3s; }
+        .ig-dots i.on { width: 26px; background: var(--rosa); }
+        @media (max-width: 768px) { .ig-nav { display: none; } .ig-card { height: 560px; } .ig-track { margin-top: 24px; } }
+
         /* ── SEDES ── */
         .sedes-section { background: var(--negro-soft); }
         .sedes-grid {
@@ -638,7 +666,6 @@
     <a href="#inicio" class="nav-brand"><img src="img/logo-af.png" alt="Acción Fútbol" class="nav-logo"></a>
     <ul class="nav-links" id="navLinks">
         <li><a href="#info">Info</a></li>
-        <li><a href="#galeria">Galería</a></li>
         <li><a href="#sedes">Sedes</a></li>
         <li><a href="#precio">Precio</a></li>
     </ul>
@@ -771,24 +798,31 @@
     </div>
 </section>
 
-<!-- ══════ GALERÍA ══════ -->
-<section class="galeria-section" id="galeria">
+<!-- ══════ INSTAGRAM ══════ -->
+<section class="galeria-section ig-section" id="galeria">
     <div class="container reveal">
-        <span class="section-label">Nuestra academia</span>
-        <h2 class="section-title">Galería</h2>
-        <div class="galeria-grid">
-            <div class="galeria-item">
-                <img src="img/entrenamiento.jpg" alt="Entrenamiento Acción Fútbol" loading="lazy">
+        <div class="ig-top">
+            <div>
+                <span class="section-label">Síguenos</span>
+                <h2 class="section-title">Vive la academia en Instagram</h2>
+                <a class="ig-handle" href="https://www.instagram.com/accionfutbol.cl" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> @accionfutbol.cl</a>
             </div>
-            <div class="galeria-item">
-                <img src="img/celebracion.jpg" alt="Celebración de gol" loading="lazy">
+            <div class="ig-nav">
+                <button type="button" class="ig-arrow" id="igPrev" aria-label="Publicación anterior"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="ig-arrow" id="igNext" aria-label="Publicación siguiente"><i class="fas fa-chevron-right"></i></button>
             </div>
-            <div class="galeria-item">
-                <img src="img/partido.jpg" alt="Partido de fútbol" loading="lazy">
-            </div>
-            <div class="galeria-item">
-                <img src="img/equipo.jpg" alt="Equipo Acción Fútbol" loading="lazy">
-            </div>
+        </div>
+        <div class="ig-track" id="igTrack" tabindex="0" aria-label="Carrusel de publicaciones de Instagram">
+                <div class="ig-card"><iframe data-src="https://www.instagram.com/p/DgfjpraCKZc/embed/" title="Publicación de Instagram de Acción Fútbol" scrolling="no" allowtransparency="true"></iframe></div>
+                <div class="ig-card"><iframe data-src="https://www.instagram.com/p/DgaTCL3hOrB/embed/" title="Publicación de Instagram de Acción Fútbol" scrolling="no" allowtransparency="true"></iframe></div>
+                <div class="ig-card"><iframe data-src="https://www.instagram.com/p/DgSqbsNlUm4/embed/" title="Publicación de Instagram de Acción Fútbol" scrolling="no" allowtransparency="true"></iframe></div>
+                <div class="ig-card"><iframe data-src="https://www.instagram.com/p/DgLfntRlVRe/embed/" title="Publicación de Instagram de Acción Fútbol" scrolling="no" allowtransparency="true"></iframe></div>
+                <div class="ig-card"><iframe data-src="https://www.instagram.com/p/DgK-p60B9Hf/embed/" title="Publicación de Instagram de Acción Fútbol" scrolling="no" allowtransparency="true"></iframe></div>
+                <div class="ig-card"><iframe data-src="https://www.instagram.com/p/DgIaEK5h7C7/embed/" title="Publicación de Instagram de Acción Fútbol" scrolling="no" allowtransparency="true"></iframe></div>
+        </div>
+        <div class="ig-dots" id="igDots" aria-hidden="true"></div>
+        <div style="text-align:center;margin-top:28px">
+            <a class="btn-primary ig-follow" href="https://www.instagram.com/accionfutbol.cl" target="_blank" rel="noopener"><i class="fab fa-instagram" style="margin-right:8px"></i>Seguir en Instagram</a>
         </div>
     </div>
 </section>
@@ -1046,7 +1080,7 @@ const secObs = new IntersectionObserver((entries) => {
         if (e.isIntersecting) navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['info', 'galeria', 'sedes', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+['info', 'sedes', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
 
 // Formulario de inscripción → Google Forms
 (function(){
@@ -1099,6 +1133,38 @@ const secObs = new IntersectionObserver((entries) => {
         form.style.display = '';
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+})();
+
+// Carrusel de Instagram
+(function(){
+    const track = document.getElementById('igTrack');
+    if (!track) return;
+    const cards = [...track.children];
+    const dots = document.getElementById('igDots');
+    dots.innerHTML = cards.map(() => '<i></i>').join('');
+    const load = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { const f = e.target.querySelector('iframe'); if (!f.src) f.src = f.dataset.src; load.unobserve(e.target); }
+    }), { root: track, rootMargin: '0px 400px' });
+    const startLoad = new IntersectionObserver(es => { if (es[0].isIntersecting) { cards.forEach(c => load.observe(c)); startLoad.disconnect(); } }, { rootMargin: '300px' });
+    startLoad.observe(track);
+    const step = () => cards[0].getBoundingClientRect().width + 20;
+    const idx = () => Math.round(track.scrollLeft / step());
+    const go = i => {
+        const max = track.scrollWidth - track.clientWidth;
+        track.scrollTo({ left: i < 0 ? max : (i * step() > max + 5 ? 0 : i * step()) });
+    };
+    document.getElementById('igPrev').addEventListener('click', () => go(idx() - 1));
+    document.getElementById('igNext').addEventListener('click', () => go(idx() + 1));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+    const mark = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === Math.min(idx(), cards.length - 1)));
+    track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+    mark();
+    let paused = false, timer;
+    ['mouseenter', 'touchstart', 'focusin'].forEach(ev => track.addEventListener(ev, () => { paused = true; }, { passive: true }));
+    track.addEventListener('mouseleave', () => { paused = false; });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = setInterval(() => { if (!paused && !document.hidden) go(idx() + 1); }, 5000);
+    }
 })();
 
 // Reveal on scroll
