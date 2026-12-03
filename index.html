@@ -537,6 +537,15 @@
         .fsubmit .btn-primary[disabled] { opacity: .6; cursor: wait; }
         .fnote { color: var(--gris); font-size: .8rem; }
         .fnote a { color: var(--rosa-light); }
+        .fsteps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+        .fsteps li { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 12px; font-weight: 700; font-size: .85rem; letter-spacing: .5px; color: var(--gris); text-transform: uppercase; position: relative; }
+        .fsteps li span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; border: 2px solid rgba(255,255,255,.2); }
+        .fsteps li::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; }
+        .fsteps li.on { color: #fff; }
+        .fsteps li.on span { background: var(--rosa); border-color: var(--rosa); }
+        .fsteps li.on::after { background: var(--rosa); }
+        .fsteps li.done span { background: transparent; border-color: var(--rosa); color: var(--rosa); }
+        @media (max-width: 640px) { .fsteps li { font-size: .72rem; gap: 8px; padding: 14px 6px; } }
         .form-done { display: none; padding: 28px 36px 32px; }
         .form-done.show { display: block; }
         .step-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
@@ -932,6 +941,10 @@ Completando esta información te vamos a enviar un correo electrónico, para des
 
 Mucha agracias.</p>
             </div>
+            <ol class="fsteps" aria-label="Pasos de la inscripción">
+                <li class="on" id="st1"><span>1</span>Tus datos</li>
+                <li id="st2"><span>2</span>Confirmar y enviar</li>
+            </ol>
             <form class="form-body" id="inscForm" novalidate>
                 <div class="field">
                     <label for="f-email">Correo electrónico<span class="req">*</span></label>
@@ -961,13 +974,6 @@ Mucha agracias.</p>
                     <span class="ferr">Esta pregunta es obligatoria.</span>
                 </div>
                 <fieldset class="field">
-                    <legend>El valor del Programa completo de Alto Rendimiento (todo Enero) pagando hasta el 10 de Diciembre, tiene un valor OFERTA de $133.000.- (el valor normal es de $190.000)<span class="req">*</span></legend>
-                    <div class="opts">
-                        <label class="opt"><input type="radio" name="entry.726089178" value="SI, SI TENGO CLARA LA INFORMACIÓN DE LA OFERTA DE $133.000 HASTA EL 10 DE DICIEMBRE" required><span class="dot"></span><span>SI, SI TENGO CLARA LA INFORMACIÓN DE LA OFERTA DE $133.000 HASTA EL 10 DE DICIEMBRE</span></label>
-                    </div>
-                    <span class="ferr">Esta pregunta es obligatoria.</span>
-                </fieldset>
-                <fieldset class="field">
                     <legend>Tenemos 2 sedes para el Soccer Camp Verano de Alto Rendimiento ¿Cuál vas a seleccionar?<span class="req">*</span></legend>
                     <div class="opts">
                         <label class="opt"><input type="radio" name="entry.1677258233" value="LAS CONDES - CLUB ORIENTE, NUEVA BILBAO 9495, SANTIAGO DE CHILE." required><span class="dot"></span><span>LAS CONDES - CLUB ORIENTE, NUEVA BILBAO 9495, SANTIAGO DE CHILE.</span></label>
@@ -993,7 +999,6 @@ Mucha agracias.</p>
             </form>
             <div class="form-done" id="formDone" role="status">
                 <div class="step-head">
-                    <span class="step-num">2</span>
                     <div>
                         <h3>Último paso: confirma y envía</h3>
                         <p>Tus respuestas ya están cargadas. Revisa que estén correctas y toca <b>Enviar</b> al final del formulario.</p>
@@ -1145,14 +1150,18 @@ const secObs = new IntersectionObserver((entries) => {
         data.set('embedded', 'true');
         document.getElementById('gFrame').src = GFORM + '?' + data.toString();
         form.style.display = 'none';
+        document.getElementById('st1').className = 'done';
+        document.getElementById('st2').className = 'on';
         const done = document.getElementById('formDone');
         done.classList.add('show');
-        done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     document.getElementById('fBack').addEventListener('click', () => {
         document.getElementById('formDone').classList.remove('show');
         document.getElementById('gFrame').removeAttribute('src');
         form.style.display = '';
+        document.getElementById('st1').className = 'on';
+        document.getElementById('st2').className = '';
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 })();
