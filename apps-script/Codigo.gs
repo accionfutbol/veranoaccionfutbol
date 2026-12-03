@@ -1,17 +1,11 @@
 /**
- * Recibe las inscripciones de veranoaccionfutbol.vercel.app
- * y las guarda en esta planilla (primera hoja).
- *
- * Instalación (una sola vez):
- * 1. Abre la planilla "INSCRIPCIONES WEB - VERANO ALTO RENDIMIENTO 2027".
- * 2. Extensiones → Apps Script. Borra lo que aparezca y pega TODO este código. Guarda.
- * 3. Implementar → Nueva implementación → tipo "Aplicación web".
- *    - Ejecutar como: Yo
- *    - Quién tiene acceso: Cualquier persona
- * 4. Implementar → Autorizar acceso → elige tu cuenta → Permitir.
- * 5. Copia la "URL de la aplicación web" (termina en /exec) y envíala.
+ * Recibe las inscripciones de veranoaccionfutbol.vercel.app y las guarda en la planilla
+ * "INSCRIPCIONES WEB - VERANO ALTO RENDIMIENTO 2027".
+ * Publicar: Implementar → Nueva implementación → Aplicación web
+ *   Ejecutar como: Yo · Quién tiene acceso: Cualquier persona
  */
 
+const PLANILLA_ID = '1Oa4dTwtVPZL-nHjzVQUL8S7trT_lc4FUIrt4mC3KcYU';
 const AVISAR_POR_CORREO = true; // envía un correo a la cuenta dueña por cada inscripción
 
 const CAMPOS = [
@@ -34,7 +28,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    const hoja = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    const hoja = SpreadsheetApp.openById(PLANILLA_ID).getSheets()[0];
     if (hoja.getLastRow() === 0) hoja.appendRow(['Fecha y hora'].concat(CAMPOS.map(c => c[1])));
     const fila = [new Date()].concat(CAMPOS.map(c => limpiar(p[c[0]])));
     hoja.appendRow(fila);

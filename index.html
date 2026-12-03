@@ -972,7 +972,7 @@ Mucha agracias.</p>
                     <legend>Tenemos 2 sedes para el Soccer Camp Verano de Alto Rendimiento ¿Cuál vas a seleccionar?<span class="req">*</span></legend>
                     <div class="opts">
                         <label class="opt"><input type="radio" name="entry.1677258233" value="LAS CONDES - CLUB ORIENTE, NUEVA BILBAO 9495, SANTIAGO DE CHILE." required><span class="dot"></span><span>LAS CONDES - CLUB ORIENTE, NUEVA BILBAO 9495, SANTIAGO DE CHILE.</span></label>
-                        <label class="opt"><input type="radio" name="entry.1677258233" value="PEÑALOLEN - COMPLETO HONORINO LANDA, PENÍSULA 1693, PEÑALOLEN, SANTIAGO DE CHILE."><span class="dot"></span><span>PEÑALOLEN - COMPLETO HONORINO LANDA, PENÍSULA 1693, PEÑALOLEN, SANTIAGO DE CHILE.</span></label>
+                        <label class="opt"><input type="radio" name="entry.1677258233" value="PEÑALOLÉN - COMPLEJO HONORINO LANDA, PENÍNSULA 1963, PEÑALOLÉN, SANTIAGO DE CHILE."><span class="dot"></span><span>PEÑALOLÉN - COMPLEJO HONORINO LANDA, PENÍNSULA 1963, PEÑALOLÉN, SANTIAGO DE CHILE.</span></label>
                     </div>
                     <span class="ferr">Esta pregunta es obligatoria.</span>
                 </fieldset>
@@ -1139,6 +1139,7 @@ const secObs = new IntersectionObserver((entries) => {
         const q = new URLSearchParams(fd);
         q.delete('website');
         if (q.get('entry.580682509') !== '__other_option__') q.delete('entry.580682509.other_option_response');
+        if ((q.get('entry.1677258233') || '').startsWith('PEÑALOLÉN')) q.set('entry.1677258233', 'PEÑALOLEN - COMPLETO HONORINO LANDA, PENÍSULA 1693, PEÑALOLEN, SANTIAGO DE CHILE.');
         q.set('usp', 'pp_url');
         return GFORM + '?' + q.toString();
     }
