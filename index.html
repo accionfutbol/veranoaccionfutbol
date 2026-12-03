@@ -537,26 +537,25 @@
         .fsubmit .btn-primary[disabled] { opacity: .6; cursor: wait; }
         .fnote { color: var(--gris); font-size: .8rem; }
         .fnote a { color: var(--rosa-light); }
-        .fsteps { list-style: none; display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; border-bottom: 1px solid rgba(255,255,255,.08); }
-        .fsteps li { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 12px; font-weight: 700; font-size: .85rem; letter-spacing: .5px; color: var(--gris); text-transform: uppercase; position: relative; }
-        .fsteps li span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .85rem; border: 2px solid rgba(255,255,255,.2); }
-        .fsteps li::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; }
-        .fsteps li.on { color: #fff; }
-        .fsteps li.on span { background: var(--rosa); border-color: var(--rosa); }
-        .fsteps li.on::after { background: var(--rosa); }
-        .fsteps li.done span { background: transparent; border-color: var(--rosa); color: var(--rosa); }
-        @media (max-width: 640px) { .fsteps li { font-size: .72rem; gap: 8px; padding: 14px 6px; } }
         .form-done { display: none; padding: 28px 36px 32px; }
         .form-done.show { display: block; }
-        .step-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 20px; }
         .step-num { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--rosa); display: grid; place-items: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; }
         .form-done h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.2rem); letter-spacing: 1.2px; line-height: 1.05; }
         .form-done p { color: #ccc; line-height: 1.6; margin-top: 6px; font-size: .95rem; }
-        .gframe-wrap { border-radius: 16px; overflow: hidden; background: #fff; border: 2px solid var(--rosa); }
-        .gframe-wrap iframe { display: block; width: 100%; height: min(1500px, 170vh); border: 0; }
-        .step-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-top: 18px; }
-        .step-links .btn-secondary { cursor: pointer; font-family: inherit; font-size: .85rem; padding: 12px 22px; }
-        @media (max-width: 640px) { .form-done { padding: 22px 16px 24px; } .gframe-wrap iframe { height: 1650px; } }
+        @media (max-width: 640px) { .form-done { padding: 30px 18px 32px; } }
+        .form-done { text-align: center; padding: 44px 36px 48px; outline: none; }
+        .form-done .ok-icon { width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; background: var(--rosa); color: #fff; font-size: 2rem; box-shadow: 0 0 0 10px rgba(255,20,147,.15), 0 12px 40px rgba(255,20,147,.35); animation: okPop .5s cubic-bezier(.2,1.4,.4,1); }
+        @keyframes okPop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .form-done p { max-width: 520px; margin-left: auto; margin-right: auto; }
+        .btn-wsp-group { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 15px 28px; border-radius: 50px; background: #25D366; color: #fff; font-weight: 800; text-decoration: none; letter-spacing: .3px; transition: transform .2s, box-shadow .2s; }
+        .btn-wsp-group:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37,211,102,.4); }
+        .btn-wsp-group i { font-size: 1.35rem; }
+        .fmsg { display: none; margin: 4px 0 0; padding: 14px 16px; border-radius: 12px; background: rgba(255,60,60,.1); border: 1px solid rgba(255,80,80,.45); color: #ffb3b3; font-size: .9rem; line-height: 1.5; }
+        .fmsg.show { display: block; }
+        .fmsg a { color: #fff; font-weight: 700; }
+        #fBtn[disabled] { opacity: .75; cursor: wait; }
+        #fBtn .fa-spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
         @media (max-width: 640px) {
             .form-head { padding: 26px 22px 22px; }
             .form-body { padding: 24px 20px 28px; }
@@ -941,10 +940,6 @@ Completando esta información te vamos a enviar un correo electrónico, para des
 
 Mucha agracias.</p>
             </div>
-            <ol class="fsteps" aria-label="Pasos de la inscripción">
-                <li class="on" id="st1"><span>1</span>Tus datos</li>
-                <li id="st2"><span>2</span>Confirmar y enviar</li>
-            </ol>
             <form class="form-body" id="inscForm" novalidate>
                 <div class="field">
                     <label for="f-email">Correo electrónico<span class="req">*</span></label>
@@ -970,8 +965,8 @@ Mucha agracias.</p>
                 </div>
                 <div class="field">
                     <label for="f-tel">Teléfono de Apoderado/a (solo números, sin +56 ni espacios)<span class="req">*</span></label>
-                    <input class="finput" id="f-tel" name="entry.1960488269" type="tel" inputmode="numeric" autocomplete="tel-national" required>
-                    <span class="ferr">Esta pregunta es obligatoria.</span>
+                    <input class="finput" id="f-tel" name="entry.1960488269" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{8,9}" maxlength="9" required placeholder="912345678">
+                    <span class="ferr">Ingresa solo números, 8 o 9 dígitos (ej: 912345678).</span>
                 </div>
                 <fieldset class="field">
                     <legend>Tenemos 2 sedes para el Soccer Camp Verano de Alto Rendimiento ¿Cuál vas a seleccionar?<span class="req">*</span></legend>
@@ -992,23 +987,20 @@ Mucha agracias.</p>
                     </div>
                     <span class="ferr">Esta pregunta es obligatoria.</span>
                 </fieldset>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+                <p class="fmsg" id="fMsg" role="alert"></p>
                 <div class="fsubmit">
-                    <span class="fnote">* Obligatorio · ¿Problemas al enviar? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfX8nu8ohchnwnDES3MwOAsI7-IgTJmYVytMG7_oT_Xd0zfBg/viewform" target="_blank" rel="noopener">Abre el formulario de Google</a></span>
-                    <button class="btn-primary" type="submit" id="fBtn">Continuar<i class="fas fa-arrow-right" style="margin-left:10px"></i></button>
+                    <span class="fnote">* Obligatorio</span>
+                    <button class="btn-primary" type="submit" id="fBtn"><span class="lbl">Enviar inscripción</span><i class="fas fa-paper-plane" style="margin-left:10px"></i></button>
                 </div>
             </form>
-            <div class="form-done" id="formDone" role="status">
-                <div class="step-head">
-                    <div>
-                        <h3>Último paso: confirma y envía</h3>
-                        <p>Tus respuestas ya están cargadas. Revisa que estén correctas y toca <b>Enviar</b> al final del formulario.</p>
-                    </div>
-                </div>
-                <div class="gframe-wrap"><iframe id="gFrame" title="Formulario de inscripción de Google" loading="lazy"></iframe></div>
-                <div class="step-links">
-                    <button type="button" class="btn-secondary" id="fBack"><i class="fas fa-arrow-left" style="margin-right:8px"></i>Corregir respuestas</button>
-                    <a class="fnote" id="gOpen" href="#" target="_blank" rel="noopener">¿No se ve el formulario? Ábrelo en una pestaña nueva</a>
-                </div>
+            <div class="form-done" id="formDone" role="status" tabindex="-1">
+                <div class="ok-icon"><i class="fas fa-check"></i></div>
+                <h3>¡Inscripción enviada!</h3>
+                <p>Gracias por querer ser parte de Acción Fútbol. Recuerda ingresar al siguiente grupo de WhatsApp. ¡Vamos con todo!</p>
+                <a class="btn-wsp-group" href="https://chat.whatsapp.com/D3brF9JGMuEIHhgoAJOTWv" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>Unirme al grupo de WhatsApp</a>
+                <p class="fnote" style="margin-top:18px">Te enviaremos un correo con los últimos pasos y el pago.</p>
+                <button type="button" class="btn-secondary" id="fAgain" style="margin-top:18px"><i class="fas fa-rotate-left" style="margin-right:8px"></i>Inscribir a otro jugador</button>
             </div>
         </div>
     </div>
@@ -1109,13 +1101,20 @@ const secObs = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 ['info', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
 
-// Formulario de inscripción → Google Forms
+// Formulario de inscripción → planilla de Google (Apps Script)
 (function(){
     const form = document.getElementById('inscForm');
     if (!form) return;
+    // URL de la aplicación web de Apps Script (termina en /exec)
+    const SCRIPT_URL = '';
     const GFORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfX8nu8ohchnwnDES3MwOAsI7-IgTJmYVytMG7_oT_Xd0zfBg/viewform';
     const otherWrap = document.getElementById('otherWrap');
     const otherInput = document.getElementById('f-otro');
+    const tel = document.getElementById('f-tel');
+    const btn = document.getElementById('fBtn');
+    const msg = document.getElementById('fMsg');
+    const done = document.getElementById('formDone');
+    tel.addEventListener('input', () => { const v = tel.value.replace(/\D/g, '').slice(0, 9); if (v !== tel.value) tel.value = v; });
     form.querySelectorAll('input[name="entry.580682509"]').forEach(r => r.addEventListener('change', () => {
         const on = form.querySelector('input[name="entry.580682509"]:checked')?.value === '__other_option__';
         otherWrap.classList.toggle('show', on);
@@ -1136,32 +1135,63 @@ const secObs = new IntersectionObserver((entries) => {
         field.classList.toggle('invalid', !ok);
         return ok;
     }
+    function prefillUrl(fd) {
+        const q = new URLSearchParams(fd);
+        q.delete('website');
+        if (q.get('entry.580682509') !== '__other_option__') q.delete('entry.580682509.other_option_response');
+        q.set('usp', 'pp_url');
+        return GFORM + '?' + q.toString();
+    }
+    function showError(fd) {
+        msg.innerHTML = 'No pudimos enviar tu inscripción. Revisa tu conexión e inténtalo de nuevo, o <a href="' + prefillUrl(fd) + '" target="_blank" rel="noopener">envíala aquí</a>.';
+        msg.classList.add('show');
+    }
+    function busy(on) {
+        btn.disabled = on;
+        btn.querySelector('.lbl').textContent = on ? 'Enviando…' : 'Enviar inscripción';
+        btn.querySelector('i').className = on ? 'fas fa-spinner' : 'fas fa-paper-plane';
+    }
     form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f && f.classList.contains('invalid')) check(f); });
     form.addEventListener('change', e => { const f = e.target.closest('.field'); if (f && f.classList.contains('invalid')) check(f); });
     form.addEventListener('submit', async e => {
         e.preventDefault();
+        msg.classList.remove('show');
         const fields = [...form.querySelectorAll('.field')];
         const bad = fields.filter(f => !check(f));
         if (bad.length) { bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-        const data = new URLSearchParams(new FormData(form));
-        if (data.get('entry.580682509') !== '__other_option__') data.delete('entry.580682509.other_option_response');
-        data.set('usp', 'pp_url');
-        document.getElementById('gOpen').href = GFORM + '?' + data.toString();
-        data.set('embedded', 'true');
-        document.getElementById('gFrame').src = GFORM + '?' + data.toString();
-        form.style.display = 'none';
-        document.getElementById('st1').className = 'done';
-        document.getElementById('st2').className = 'on';
-        const done = document.getElementById('formDone');
-        done.classList.add('show');
-        document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const fd = new FormData(form);
+        if (!SCRIPT_URL) { window.open(prefillUrl(fd), '_blank', 'noopener'); return; }
+        const duda = fd.get('entry.580682509') === '__other_option__' ? otherInput.value.trim() : fd.get('entry.580682509');
+        const body = new URLSearchParams({
+            email: fd.get('emailAddress'),
+            nombre: fd.get('entry.2044416105'),
+            edad: fd.get('entry.1148394198'),
+            anio: fd.get('entry.1095919595'),
+            telefono: fd.get('entry.1960488269'),
+            sede: fd.get('entry.1677258233'),
+            dudas: duda,
+            website: fd.get('website') || ''
+        });
+        busy(true);
+        try {
+            const r = await fetch(SCRIPT_URL, { method: 'POST', body });
+            const j = await r.json();
+            if (!j.ok) throw new Error(j.error || 'error');
+            form.style.display = 'none';
+            done.classList.add('show');
+            document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            done.focus({ preventScroll: true });
+        } catch (err) {
+            showError(fd);
+        } finally {
+            busy(false);
+        }
     });
-    document.getElementById('fBack').addEventListener('click', () => {
-        document.getElementById('formDone').classList.remove('show');
-        document.getElementById('gFrame').removeAttribute('src');
+    document.getElementById('fAgain').addEventListener('click', () => {
+        form.reset();
+        otherWrap.classList.remove('show');
+        done.classList.remove('show');
         form.style.display = '';
-        document.getElementById('st1').className = 'on';
-        document.getElementById('st2').className = '';
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 })();
