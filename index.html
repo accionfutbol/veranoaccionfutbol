@@ -157,6 +157,9 @@
         .nav-links a:hover { color: var(--rosa); }
         .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
         .nav-links a.active { color: var(--rosa); }
+        .nav-links a.nav-ins { background: var(--rosa); color: #fff; border: 1px solid var(--rosa); box-shadow: 0 0 18px rgba(255,46,147,.35); }
+        .nav-links a.nav-ins::after { display: none; }
+        .nav-links a.nav-ins:hover { background: var(--rosa-dark); border-color: var(--rosa-dark); color: #fff; }
         .nav-cta {
             background: var(--rosa); color: #fff; padding: 12px 26px;
             border-radius: 50px; text-decoration: none; font-weight: 800;
@@ -320,6 +323,14 @@
         .info-card p {
             color: var(--gris); font-size: .9rem; line-height: 1.6;
         }
+
+        .info-list { list-style: none; display: grid; gap: 6px; }
+        .info-list li { position: relative; padding-left: 20px; color: var(--gris); font-size: .9rem; line-height: 1.5; }
+        .info-list li::before { content: ''; position: absolute; left: 2px; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); }
+        .info-sedes { margin-top: 64px; }
+        .info-sub { display: flex; align-items: center; gap: 12px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: 1.5px; margin-bottom: 10px; }
+        .info-sub i { color: var(--rosa); font-size: .8em; }
+        .info-sedes .sedes-grid { margin-top: 28px; }
 
         /* ── PROGRAMA ── */
         .programa-section {
@@ -662,10 +673,9 @@
     <a href="#inicio" class="nav-brand"><img src="img/logo-af.png" alt="Acción Fútbol" class="nav-logo"></a>
     <ul class="nav-links" id="navLinks">
         <li><a href="#info">Info</a></li>
-        <li><a href="#sedes">Sedes</a></li>
+        <li><a href="#formulario" class="nav-ins">Inscríbete</a></li>
         <li><a href="#precio">Precio</a></li>
     </ul>
-    <a href="#formulario" class="nav-cta">Inscríbete</a>
 </nav>
 
 <!-- ══════ BOTONES FLOTANTES ══════ -->
@@ -720,9 +730,49 @@
             </div>
             <div class="info-card">
                 <div class="info-icon"><i class="fas fa-tshirt"></i></div>
-                <h3>Incluye Uniforme</h3>
-                <p>Uniforme completo Acción Fútbol Verano: 1 camiseta, 1 short y 1 par de medias de fútbol.</p>
+                <h3>Incluye Uniforme Verano ACCIÓN FÚTBOL</h3>
+                <ul class="info-list">
+                    <li>1 camiseta</li>
+                    <li>1 short</li>
+                    <li>Calcetas de fútbol</li>
+                </ul>
             </div>
+        </div>
+        <div class="info-sedes" id="sedes">
+            <h3 class="info-sub"><i class="fas fa-location-dot"></i> Sedes: 2 sedes en Santiago</h3>
+            <p class="section-desc">Dos sedes estratégicas en la Región Metropolitana para que entrenes cerca de tu hogar.</p>
+            <div class="sedes-grid">
+            <div class="sede-card">
+                <div class="sede-header">
+                    <div class="sede-letter">A</div>
+                    <h3>Las Condes</h3>
+                    <p class="sede-name">Canchas Club Oriente</p>
+                    <div class="sede-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Av. Nueva Bilbao 9495, Las Condes</span>
+                    </div>
+                    <div class="sede-detail">
+                        <i class="fas fa-futbol"></i>
+                        <span>Canchas de pasto sintético profesional</span>
+                    </div>
+                </div>
+            </div>
+            <div class="sede-card">
+                <div class="sede-header">
+                    <div class="sede-letter">B</div>
+                    <h3>Peñalolén / Ñuñoa</h3>
+                    <p class="sede-name">Complejo Honorino Landa</p>
+                    <div class="sede-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Av. Península 1963, Peñalolén</span>
+                    </div>
+                    <div class="sede-detail">
+                        <i class="fas fa-subway"></i>
+                        <span>A pasos del Metro Grecia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
         </div>
     </div>
 </section>
@@ -811,47 +861,6 @@
         </div>
         <div style="text-align:center;margin-top:28px">
             <a class="btn-primary ig-follow" href="https://www.instagram.com/accionfutbol.cl" target="_blank" rel="noopener"><i class="fab fa-instagram" style="margin-right:8px"></i>Seguir en Instagram</a>
-        </div>
-    </div>
-</section>
-
-<!-- ══════ SEDES ══════ -->
-<section class="sedes-section" id="sedes">
-    <div class="container reveal">
-        <span class="section-label">Elige tu sede</span>
-        <h2 class="section-title">2 sedes en Santiago</h2>
-        <p class="section-desc">Dos sedes estratégicas en la Región Metropolitana para que entrenes cerca de tu hogar.</p>
-        <div class="sedes-grid">
-            <div class="sede-card">
-                <div class="sede-header">
-                    <div class="sede-letter">A</div>
-                    <h3>Las Condes</h3>
-                    <p class="sede-name">Canchas Club Oriente</p>
-                    <div class="sede-detail">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Av. Nueva Bilbao 9495, Las Condes</span>
-                    </div>
-                    <div class="sede-detail">
-                        <i class="fas fa-futbol"></i>
-                        <span>Canchas de pasto sintético profesional</span>
-                    </div>
-                </div>
-            </div>
-            <div class="sede-card">
-                <div class="sede-header">
-                    <div class="sede-letter">B</div>
-                    <h3>Peñalolén / Ñuñoa</h3>
-                    <p class="sede-name">Complejo Honorino Landa</p>
-                    <div class="sede-detail">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Av. Península 1963, Peñalolén</span>
-                    </div>
-                    <div class="sede-detail">
-                        <i class="fas fa-subway"></i>
-                        <span>A pasos del Metro Grecia</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 </section>
@@ -1068,7 +1077,7 @@ const secObs = new IntersectionObserver((entries) => {
         if (e.isIntersecting) navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
     });
 }, { rootMargin: '-45% 0px -50% 0px' });
-['info', 'sedes', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
+['info', 'precio'].forEach(id => { const el = document.getElementById(id); if (el) secObs.observe(el); });
 
 // Formulario de inscripción → Google Forms
 (function(){
