@@ -433,6 +433,76 @@
         .sede-detail i { color: var(--rosa); font-size: .9rem; width: 20px; text-align: center; }
 
         /* ── PRECIO ── */
+        /* ── CALENDARIO ── */
+        .cal-section { background: radial-gradient(70% 50% at 50% 0%, rgba(255,46,147,.10), transparent 70%), var(--negro-soft); position: relative; overflow: hidden; }
+        .cal-head { text-align: center; }
+        .cal-hl { color: var(--rosa); }
+        .cal-sub { color: #aaa; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+        .cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 28px 0 22px; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #ccc; }
+        .cal-legend span { display: inline-flex; align-items: center; gap: 8px; }
+        .cal-legend .fa-laptop { color: var(--rosa); }
+        .cal-legend .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .k-f { --k: #ff2e93; } .k-te { --k: #ff8cc6; } .k-ta { --k: #ffffff; }
+        .cal-legend .dot { background: var(--k); }
+        .cal-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 860px; margin: 0 auto 26px; }
+        .cal-tab { font: inherit; cursor: pointer; padding: 12px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: var(--negro-card); color: #fff; display: flex; flex-direction: column; gap: 2px; align-items: center; transition: all .25s; }
+        .cal-tab b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: 1.2px; line-height: 1; }
+        .cal-tab span { font-size: .72rem; color: #999; font-weight: 600; text-transform: uppercase; letter-spacing: .8px; }
+        .cal-tab:hover { border-color: rgba(255,46,147,.5); }
+        .cal-tab.on { background: linear-gradient(135deg, var(--rosa), var(--rosa-dark)); border-color: transparent; box-shadow: 0 10px 30px rgba(255,46,147,.3); }
+        .cal-tab.on span { color: rgba(255,255,255,.85); }
+        .cal-week { display: none; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+        .cal-week.on { display: grid; animation: calIn .45s ease; }
+        @keyframes calIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        .cal-day { background: var(--negro-card); border: 1px solid rgba(255,255,255,.07); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-height: 300px; transition: transform .25s, border-color .25s; }
+        .cal-day:hover { transform: translateY(-4px); border-color: rgba(255,46,147,.45); }
+        .cal-dh { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 14px; background: linear-gradient(135deg, rgba(255,46,147,.95), rgba(199,15,110,.95)); }
+        .cal-dn { font-weight: 800; font-size: .78rem; letter-spacing: 1.5px; text-transform: uppercase; }
+        .cal-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; line-height: .9; }
+        .cal-extra { display: flex; align-items: center; gap: 7px; padding: 7px 14px; background: rgba(255,255,255,.06); font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; color: var(--rosa-light); }
+        .cal-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+        .cal-row { border-left: 3px solid var(--k); padding-left: 10px; }
+        .cal-k { display: block; font-size: .62rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--k); margin-bottom: 3px; }
+        .cal-row p { font-size: .84rem; line-height: 1.4; color: #e6e6e6; }
+        .cal-tag { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--rosa); background: rgba(255,46,147,.1); color: #fff; font-size: .64rem; font-weight: 800; letter-spacing: .6px; line-height: 1.3; }
+        .cal-tag i { color: var(--rosa); font-size: .85rem; }
+        .cal-ev { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; padding: 10px 4px; }
+        .cal-ev i { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem; background: rgba(255,46,147,.14); color: var(--rosa); }
+        .cal-ev strong { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.55rem; letter-spacing: 1.2px; line-height: 1.05; text-transform: uppercase; }
+        .cal-day.ev { background: radial-gradient(120% 80% at 50% 100%, rgba(255,46,147,.35), transparent 70%), #160b11; border-color: rgba(255,46,147,.55); }
+        .cal-day.ev .cal-ev i { background: var(--rosa); color: #fff; box-shadow: 0 0 0 8px rgba(255,46,147,.15); }
+        .cal-day.tor .cal-ev i { background: rgba(255,215,0,.12); color: #ffd34d; }
+        .cal-day.eval .cal-ev strong { font-size: 1.3rem; }
+        .cal-swipe { display: none; }
+        .cal-resumen { margin-top: 56px; border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 0 28px 28px; background: rgba(10,10,10,.6); }
+        .cal-rt { display: table; margin: -22px auto 26px; padding: 8px 34px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: 2px; background: linear-gradient(135deg, var(--rosa), var(--rosa-dark)); transform: skewX(-12deg); box-shadow: 0 10px 30px rgba(255,46,147,.3); }
+        .cal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .cal-stat { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 14px; padding: 6px 10px; }
+        .cal-stat + .cal-stat { border-left: 1px solid rgba(255,255,255,.1); padding-left: 24px; }
+        .cal-stat > i { font-size: 2rem; color: var(--rosa); }
+        .cal-stat b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 3.6rem; line-height: 1; }
+        .cal-stat p { font-size: .85rem; color: #bbb; line-height: 1.45; }
+        .cal-stat p strong { display: block; color: #fff; text-transform: uppercase; font-size: .82rem; letter-spacing: .6px; margin-bottom: 3px; }
+        @media (max-width: 1100px) {
+            .cal-week { grid-template-columns: repeat(3, 1fr); }
+            .cal-stats { grid-template-columns: 1fr; gap: 0; }
+            .cal-stat { padding: 16px 0; }
+            .cal-stat + .cal-stat { border-left: 0; border-top: 1px solid rgba(255,255,255,.1); padding-left: 0; }
+        }
+        @media (max-width: 700px) {
+            .cal-tabs { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .cal-week.on { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 4px 20px 14px; scrollbar-width: none; }
+            .cal-week::-webkit-scrollbar { display: none; }
+            .cal-day { flex: 0 0 78%; scroll-snap-align: center; min-height: 320px; }
+            .cal-day:hover { transform: none; }
+            .cal-swipe { display: flex; align-items: center; justify-content: center; gap: 8px; color: #888; font-size: .78rem; margin-top: 6px; }
+            .cal-swipe i { color: var(--rosa); animation: calSwipe 1.6s ease-in-out infinite; }
+            @keyframes calSwipe { 0%,100% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+            .cal-resumen { padding: 0 18px 10px; margin-top: 46px; }
+            .cal-stat { grid-template-columns: auto 1fr; }
+            .cal-stat > i { display: none; }
+            .cal-stat b { font-size: 3rem; min-width: 64px; text-align: center; }
+        }
         .precio-section { background: var(--negro); position: relative; overflow: hidden; }
         .precio-section::before {
             content: ''; position: absolute; top: -200px; right: -200px;
@@ -896,6 +966,136 @@
     </div>
 </section>
 
+<!-- ══════ CALENDARIO ══════ -->
+<section class="cal-section" id="calendario">
+    <div class="container reveal">
+        <div class="cal-head">
+            <span class="section-label">Planificación</span>
+            <h2 class="section-title">Calendario <span class="cal-hl">Enero 2027</span></h2>
+            <p class="cal-sub">Así se vive cada semana del Soccer Camp: trabajo físico, técnico y táctico, charlas, torneo y partidos amistosos.</p>
+        </div>
+        <div class="cal-legend">
+            <span><i class="dot k-f"></i>Físico</span><span><i class="dot k-te"></i>Técnico</span><span><i class="dot k-ta"></i>Táctico</span><span><i class="fas fa-laptop"></i>Charla · horario PM</span>
+        </div>
+        <div class="cal-tabs" role="tablist" aria-label="Semanas de enero"><button type="button" class="cal-tab on" role="tab" aria-selected="true" data-w="0"><b>Semana 1</b><span>4 – 9 ene</span></button><button type="button" class="cal-tab" role="tab" aria-selected="false" data-w="1"><b>Semana 2</b><span>11 – 16 ene</span></button><button type="button" class="cal-tab" role="tab" aria-selected="false" data-w="2"><b>Semana 3</b><span>18 – 23 ene</span></button><button type="button" class="cal-tab" role="tab" aria-selected="false" data-w="3"><b>Semana 4</b><span>25 – 30 ene</span></button></div>
+        <div class="cal-weeks">
+            <div class="cal-week on" role="tabpanel" data-w="0" aria-label="Semana 1, 4 – 9 ene">
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Lunes</span><span class="cal-num">4</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Aceleración + Pliometría</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Finalización (pases + remates)</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Duelos 1vs1</p></div></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Martes</span><span class="cal-num">5</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Fuerza Aplicada – Gimnasio</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Juego aéreo</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Duelos 2 v 2</p></div></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Miércoles</span><span class="cal-num">6</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Resistencia</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Controles, pases, perfiles, rondos 4v2, 7v3</p></div><span class="cal-tag"><i class="fas fa-laptop"></i>CHARLAS ONLINE · HORARIO PM</span></div>
+                </article>
+                <article class="cal-day eval">
+                    <header class="cal-dh"><span class="cal-dn">Jueves</span><span class="cal-num">7</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-ruler-vertical"></i><strong>Evaluaciones antropométricas y físicas</strong></div></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Viernes</span><span class="cal-num">8</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Espacios Mayores (Fútbol 11)</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Salidas en corto y en largo</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Organización base del 4-3-3 / 4-4-2</p></div></div>
+                </article>
+                <article class="cal-day ev">
+                    <header class="cal-dh"><span class="cal-dn">Sábado</span><span class="cal-num">9</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-flag-checkered"></i><strong>Inauguración</strong></div></div>
+                </article>
+            </div>
+            <div class="cal-week" role="tabpanel" data-w="1" aria-label="Semana 2, 11 – 16 ene">
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Lunes</span><span class="cal-num">11</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Aceleración + Pliometría</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Presión tras pérdida</p></div><span class="cal-tag"><i class="fas fa-chalkboard-user"></i>CHARLA TÉCNICA TÁCTICA · HORARIO PM</span></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Martes</span><span class="cal-num">12</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Fuerza Aplicada – Gimnasio</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Juego aéreo</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Duelos 1v1 en espacio reducido</p></div></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Miércoles</span><span class="cal-num">13</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Resistencia</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Triangulaciones + cambios de orientación</p></div><span class="cal-tag"><i class="fas fa-laptop"></i>CHARLAS ONLINE · HORARIO PM</span></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Jueves</span><span class="cal-num">14</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Velocidad Máxima</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Juegos de posición con finalización</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Transiciones ofensivas</p></div></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Viernes</span><span class="cal-num">15</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Espacios Mayores (Fútbol 11)</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Salidas en corto y en largo</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Organización base del 4-3-3 / 4-4-2</p></div></div>
+                </article>
+                <article class="cal-day ev">
+                    <header class="cal-dh"><span class="cal-dn">Sábado</span><span class="cal-num">16</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-futbol"></i><strong>Partido amistoso</strong></div></div>
+                </article>
+            </div>
+            <div class="cal-week" role="tabpanel" data-w="2" aria-label="Semana 3, 18 – 23 ene">
+                <article class="cal-day tor">
+                    <header class="cal-dh"><span class="cal-dn">Lunes</span><span class="cal-num">18</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-trophy"></i><strong>Torneo Acción Fútbol</strong></div></div>
+                </article>
+                <article class="cal-day tor">
+                    <header class="cal-dh"><span class="cal-dn">Martes</span><span class="cal-num">19</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-trophy"></i><strong>Torneo Acción Fútbol</strong></div></div>
+                </article>
+                <article class="cal-day tor">
+                    <header class="cal-dh"><span class="cal-dn">Miércoles</span><span class="cal-num">20</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-trophy"></i><strong>Torneo Acción Fútbol</strong></div><span class="cal-tag"><i class="fas fa-laptop"></i>CHARLAS ONLINE · HORARIO PM</span></div>
+                </article>
+                <article class="cal-day tor">
+                    <header class="cal-dh"><span class="cal-dn">Jueves</span><span class="cal-num">21</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-trophy"></i><strong>Torneo Acción Fútbol</strong></div></div>
+                </article>
+                <article class="cal-day tor">
+                    <header class="cal-dh"><span class="cal-dn">Viernes</span><span class="cal-num">22</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-trophy"></i><strong>Torneo Acción Fútbol</strong></div></div>
+                </article>
+                <article class="cal-day ev">
+                    <header class="cal-dh"><span class="cal-dn">Sábado</span><span class="cal-num">23</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-trophy"></i><strong>Finalización de torneo y cierre</strong></div></div>
+                </article>
+            </div>
+            <div class="cal-week" role="tabpanel" data-w="3" aria-label="Semana 4, 25 – 30 ene">
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Lunes</span><span class="cal-num">25</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Aceleración + Pliometría</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Duelos 3 vs 2 y 4 vs 3</p></div><span class="cal-tag"><i class="fas fa-chalkboard-user"></i>CHARLA TÉCNICA TÁCTICA · HORARIO PM</span></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Martes</span><span class="cal-num">26</span></header><span class="cal-extra"><i class="fas fa-mug-hot"></i>Desayuno plantel</span>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Fuerza Aplicada – Gimnasio</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Variantes de córner, tiro libre y saque lateral usadas en el torneo</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Balón detenido</p></div></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Miércoles</span><span class="cal-num">27</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Resistencia</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Bloque defensivo y finalizaciones</p></div><span class="cal-tag"><i class="fas fa-laptop"></i>CHARLAS ONLINE · HORARIO PM</span></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Jueves</span><span class="cal-num">28</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Velocidad Máxima</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Finalizaciones</p></div></div>
+                </article>
+                <article class="cal-day">
+                    <header class="cal-dh"><span class="cal-dn">Viernes</span><span class="cal-num">29</span></header>
+                    <div class="cal-body"><div class="cal-row"><span class="cal-k k-f">Físico</span><p>Espacios Mayores (Fútbol 11)</p></div><div class="cal-row"><span class="cal-k k-te">Técnico</span><p>Fútbol 11v11 o 9v9</p></div><div class="cal-row"><span class="cal-k k-ta">Táctico</span><p>Organizaciones de juego</p></div></div>
+                </article>
+                <article class="cal-day ev">
+                    <header class="cal-dh"><span class="cal-dn">Sábado</span><span class="cal-num">30</span></header>
+                    <div class="cal-body"><div class="cal-ev"><i class="fas fa-futbol"></i><strong>Partido amistoso</strong></div></div>
+                </article>
+            </div>
+        </div>
+        <p class="cal-swipe"><i class="fas fa-hand-pointer"></i>Desliza para ver todos los días</p>
+        <div class="cal-resumen">
+            <h3 class="cal-rt">Resumen general</h3>
+            <div class="cal-stats">
+                <div class="cal-stat"><i class="fas fa-calendar-days"></i><b>46</b><p><strong>Sesiones totales de alto rendimiento</strong>durante enero y febrero.</p></div>
+                <div class="cal-stat"><i class="fas fa-futbol"></i><b>38</b><p><strong>Sesiones prácticas</strong>24 en enero y 14 en febrero (entrenamientos, inauguración y partidos amistosos).</p></div>
+                <div class="cal-stat"><i class="fas fa-laptop"></i><b>8</b><p><strong>Charlas online</strong>6 en enero y 2 en febrero, para el desarrollo y formación del deportista.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ══════ PRECIO ══════ -->
 <section class="precio-section" id="precio">
     <div class="container reveal">
@@ -1195,6 +1395,16 @@ const secObs = new IntersectionObserver((entries) => {
         form.style.display = '';
         form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+})();
+
+// Calendario: pestañas por semana
+(function(){
+    const tabs = document.querySelectorAll('.cal-tab');
+    const weeks = document.querySelectorAll('.cal-week');
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => { const on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+        weeks.forEach(w => { const on = w.dataset.w === t.dataset.w; w.classList.toggle('on', on); if (on) w.scrollLeft = 0; });
+    }));
 })();
 
 // Reveal on scroll
