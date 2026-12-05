@@ -474,6 +474,24 @@
         .cal-day.tor .cal-ev i { background: rgba(255,215,0,.12); color: #ffd34d; }
         .cal-day.eval .cal-ev strong { font-size: 1.3rem; }
         .cal-swipe { display: none; }
+        .cal-plan { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 40px; border-radius: 22px; border: 1px solid rgba(255,46,147,.35); border-left: 4px solid var(--rosa); background: linear-gradient(100deg, rgba(255,46,147,.16), rgba(255,46,147,.04) 60%), var(--negro-card); }
+        .cal-plan-t span { display: block; color: var(--rosa); font-size: .75rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+        .cal-plan-t h3 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(1.8rem, 3.5vw, 2.4rem); letter-spacing: 1.5px; line-height: 1; }
+        .cal-plan-s { display: flex; align-items: center; }
+        .cal-plan-i { display: flex; align-items: center; gap: 16px; padding: 4px 44px; }
+        .cal-plan-i + .cal-plan-i { border-left: 1px solid rgba(255,255,255,.12); }
+        .cal-plan-i > i { width: 56px; height: 56px; flex: none; border-radius: 14px; display: grid; place-items: center; font-size: 1.35rem; color: #fff; background: linear-gradient(135deg, var(--rosa), var(--rosa-dark)); box-shadow: 0 8px 22px rgba(255,46,147,.3); }
+        .cal-plan-i b { display: block; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 3.4rem; line-height: .9; }
+        .cal-plan-i small { display: block; max-width: 130px; margin-top: 4px; font-size: .72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #ccc; line-height: 1.35; }
+        @media (max-width: 900px) {
+            .cal-plan { flex-direction: column; align-items: flex-start; padding: 26px 22px; }
+            .cal-plan-s { width: 100%; }
+            .cal-plan-i { flex: 1; padding: 4px 0; gap: 12px; }
+            .cal-plan-i + .cal-plan-i { padding-left: 18px; }
+            .cal-plan-i > i { width: 46px; height: 46px; font-size: 1.1rem; }
+            .cal-plan-i b { font-size: 2.8rem; }
+            .cal-plan-i small { font-size: .64rem; letter-spacing: 1px; }
+        }
         .cal-resumen { margin-top: 56px; border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 0 28px 28px; background: rgba(10,10,10,.6); }
         .cal-rt { display: table; margin: -22px auto 26px; padding: 8px 34px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: 2px; background: linear-gradient(135deg, var(--rosa), var(--rosa-dark)); transform: skewX(-12deg); box-shadow: 0 10px 30px rgba(255,46,147,.3); }
         .cal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -1085,6 +1103,13 @@
             </div>
         </div>
         <p class="cal-swipe"><i class="fas fa-hand-pointer"></i>Desliza para ver todos los días</p>
+        <div class="cal-plan">
+            <div class="cal-plan-t"><span>Plan B · Enero 2027</span><h3>El programa incluye</h3></div>
+            <div class="cal-plan-s">
+                <div class="cal-plan-i"><i class="fas fa-futbol"></i><div><b>24</b><small>Sesiones presenciales</small></div></div>
+                <div class="cal-plan-i"><i class="fas fa-laptop"></i><div><b>6</b><small>Charlas online</small></div></div>
+            </div>
+        </div>
     </div>
 </section>
 
