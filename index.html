@@ -378,10 +378,10 @@
 
         /* ── INSTAGRAM ── */
         .ig-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-        .ig-head { text-align: center; }
+        .ig-head { text-align: left; }
         .ig-sub { display: inline-flex; align-items: center; gap: 8px; color: var(--rosa-light); font-weight: 700; font-size: .85rem; letter-spacing: 2.5px; text-transform: uppercase; }
         .ig-sub i { font-size: 1.25rem; }
-        .ig-title { display: table; margin-left: auto; margin-right: auto; margin-top: 8px; font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: 2px; color: #fff; text-decoration: none; transition: color .2s; }
+        .ig-title { display: table; margin-top: 8px; font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: 2px; color: #fff; text-decoration: none; transition: color .2s; }
         .ig-title:hover { color: var(--rosa); }
         .ig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin-left: auto; margin-right: auto; gap: 6px; margin-top: 32px; }
         .ig-grid[hidden] { display: none; }
@@ -564,6 +564,7 @@
             display: flex; align-items: center; gap: 10px;
         }
         .precio-features li i { color: var(--rosa); font-size: .85rem; }
+        .precio-sub { display: block; margin-top: 3px; font-size: .8rem; color: var(--rosa-light); font-weight: 600; }
 
         .precio-promo {
             margin-top: 24px; padding: 16px; border-radius: 12px;
@@ -572,6 +573,7 @@
         .precio-promo p {
             font-size: .88rem; color: var(--rosa-light); font-weight: 600;
         }
+        .precio-promo.top { margin-top: 10px; margin-bottom: 6px; }
         .precio-promo .promo-date { font-weight: 800; color: var(--rosa); }
 
 
@@ -978,9 +980,6 @@
             <a class="ig-tile" href="https://www.instagram.com/p/DgK-p60B9Hf/" target="_blank" rel="noopener"><img src="img/ig/DgK-p60B9Hf.webp" alt="Publicación de Instagram de Acción Fútbol" loading="lazy" width="640" height="800"><i class="fas fa-play ig-badge"></i><span class="ig-over"><i class="fab fa-instagram"></i>Ver en Instagram</span></a>
             <a class="ig-tile" href="https://www.instagram.com/p/DgIaEK5h7C7/" target="_blank" rel="noopener"><img src="img/ig/DgIaEK5h7C7.webp" alt="Publicación de Instagram de Acción Fútbol" loading="lazy" width="640" height="800"><i class="fas fa-play ig-badge"></i><span class="ig-over"><i class="fab fa-instagram"></i>Ver en Instagram</span></a>
         </div>
-        <div style="text-align:center;margin-top:28px">
-            <a class="btn-primary ig-follow" href="https://www.instagram.com/accionfutbol.cl" target="_blank" rel="noopener"><i class="fab fa-instagram" style="margin-right:8px"></i>Seguir en Instagram</a>
-        </div>
     </div>
 </section>
 
@@ -1104,7 +1103,7 @@
         </div>
         <p class="cal-swipe"><i class="fas fa-hand-pointer"></i>Desliza para ver todos los días</p>
         <div class="cal-plan">
-            <div class="cal-plan-t"><span>Plan B · Enero 2027</span><h3>El programa incluye</h3></div>
+            <div class="cal-plan-t"><span>Enero 2027</span><h3>El programa incluye</h3></div>
             <div class="cal-plan-s">
                 <div class="cal-plan-i"><i class="fas fa-futbol"></i><div><b>24</b><small>Sesiones presenciales</small></div></div>
                 <div class="cal-plan-i"><i class="fas fa-laptop"></i><div><b>6</b><small>Charlas online</small></div></div>
@@ -1116,24 +1115,26 @@
 <!-- ══════ PRECIO ══════ -->
 <section class="precio-section" id="precio">
     <div class="container reveal">
-        <span class="section-label">Precio</span>
-        <h2 class="section-title">Valor del programa</h2>
+        <div style="text-align:center">
+            <span class="section-label">Precio</span>
+            <h2 class="section-title">Valor del programa</h2>
+        </div>
         <div class="precio-box">
             <div class="precio-badge">🔥 30% DESCUENTO</div>
+            <div class="precio-promo top">
+                <p>Inscríbete antes del <span class="promo-date">10 de diciembre 2026</span> y obtén un <strong>30% de descuento</strong></p>
+            </div>
             <p class="precio-old"><span>$190.000</span></p>
             <p class="precio-promo-label">Valor promocional</p>
             <p class="precio-amount"><span>$133.000</span></p>
             <p class="precio-desc">Programa completo — Todo enero 2027<br>¡Son 30 sesiones de actividades!</p>
             <ul class="precio-features">
-                <li><i class="fas fa-check"></i> 30 sesiones de entrenamiento</li>
+                <li><i class="fas fa-check"></i> <span>30 sesiones de entrenamiento<small class="precio-sub">24 sesiones presenciales y 6 charlas online</small></span></li>
                 <li><i class="fas fa-check"></i> Lunes a viernes</li>
                 <li><i class="fas fa-check"></i> Sedes Las Condes o Peñalolén / Ñuñoa</li>
                 <li><i class="fas fa-check"></i> Edades de 7 a 19 años</li>
                 <li><i class="fas fa-check"></i> Evaluaciones físicas y aplicación Acción Fútbol</li>
             </ul>
-            <div class="precio-promo">
-                <p>Inscríbete antes del <span class="promo-date">10 de diciembre 2026</span> y obtén un <strong>30% de descuento</strong></p>
-            </div>
             <div style="margin-top: 28px;">
                 <a href="#formulario" class="btn-primary" style="display: inline-block;">¡Inscríbete ahora!</a>
             </div>
