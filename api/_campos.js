@@ -5,5 +5,6 @@ export const CAMPOS = [
   ['anio', 'Año de Nacimiento (Del Jugador o Arquero)'],
   ['telefono', 'Teléfono de Apoderado/a'],
   ['sede', 'Sede'],
+  ['oferta', 'Acepta valor de la oferta ($133.000)'],
   ['dudas', 'Dudas o consultas']
 ];

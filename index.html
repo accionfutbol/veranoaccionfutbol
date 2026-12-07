@@ -625,6 +625,10 @@
         .opt:has(input:checked) .dot { border-color: var(--rosa); }
         .opt:has(input:checked) .dot::after { transform: scale(1); }
         .opt:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+        .opt .dot.box { border-radius: 6px; }
+        .opt .dot.box::after { content: '\2713'; width: auto; height: auto; border-radius: 0; background: none; color: #fff; font-weight: 900; font-size: .85rem; line-height: 1; }
+        .opt:has(input:checked) .dot.box { background: var(--rosa); }
+        legend b.hl { color: var(--rosa); }
         .opt small { display: block; color: var(--gris); font-weight: 500; margin-top: 2px; }
         .other-wrap { display: none; margin-top: 4px; }
         .other-wrap.show { display: block; }
@@ -1163,7 +1167,7 @@
 
 Completando esta información te vamos a enviar un correo electrónico, para desarrollar los últimos pasos y el pago.
 
-Mucha agracias.</p>
+Muchas gracias.</p>
             </div>
             <form class="form-body" id="inscForm" novalidate>
                 <div class="field">
@@ -1200,6 +1204,13 @@ Mucha agracias.</p>
                         <label class="opt"><input type="radio" name="entry.1677258233" value="PEÑALOLÉN - COMPLEJO HONORINO LANDA, PENÍNSULA 1963, PEÑALOLÉN, SANTIAGO DE CHILE."><span class="dot"></span><span>PEÑALOLÉN - COMPLEJO HONORINO LANDA, PENÍNSULA 1963, PEÑALOLÉN, SANTIAGO DE CHILE.</span></label>
                     </div>
                     <span class="ferr">Esta pregunta es obligatoria.</span>
+                </fieldset>
+                <fieldset class="field">
+                    <legend>Precio normal del programa Verano Alto Rendimiento (todo Enero): <b>$190.000</b>.<br>Pagando antes del 10 de Diciembre: <b class="hl">$133.000</b> (ahorras $57.000).<span class="req">*</span></legend>
+                    <div class="opts">
+                        <label class="opt opt-check"><input type="checkbox" id="f-oferta" name="oferta" value="SÍ, acepto el valor de la oferta ($133.000)" required><span class="dot box"></span><span>SÍ, acepto el valor de la oferta ($133.000)</span></label>
+                    </div>
+                    <span class="ferr">Debes aceptar el valor de la oferta para continuar.</span>
                 </fieldset>
                 <fieldset class="field">
                     <legend>¿DUDAS, CONSULTAS Y PREGUNTAS? (SI TIENES ALGUNA DUDA, ESCRIBIR EN OTROS).<span class="req">*</span></legend>
@@ -1363,6 +1374,7 @@ const secObs = new IntersectionObserver((entries) => {
     function prefillUrl(fd) {
         const q = new URLSearchParams(fd);
         q.delete('website');
+        q.delete('oferta');
         if (q.get('entry.580682509') !== '__other_option__') q.delete('entry.580682509.other_option_response');
         if ((q.get('entry.1677258233') || '').startsWith('PEÑALOLÉN')) q.set('entry.1677258233', 'PEÑALOLEN - COMPLETO HONORINO LANDA, PENÍSULA 1693, PEÑALOLEN, SANTIAGO DE CHILE.');
         q.set('usp', 'pp_url');
@@ -1395,6 +1407,7 @@ const secObs = new IntersectionObserver((entries) => {
             anio: fd.get('entry.1095919595'),
             telefono: fd.get('entry.1960488269'),
             sede: fd.get('entry.1677258233'),
+            oferta: fd.get('oferta') || '',
             dudas: duda,
             website: fd.get('website') || ''
         });

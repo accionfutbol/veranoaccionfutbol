@@ -40,7 +40,7 @@ th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255
 th { background: #181818; color: var(--rosa); font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; position: sticky; top: 0; white-space: nowrap; }
 td.n { color: #777; }
 td:nth-child(2) { white-space: nowrap; }
-td:nth-child(9) { min-width: 300px; }
+td:nth-child(10) { min-width: 300px; }
 td:nth-child(8) { min-width: 260px; }
 tr:hover td { background: rgba(255,46,147,.05); }
 td a { color: #fff; }
@@ -75,7 +75,7 @@ td a { color: #fff; }
 const $ = id => document.getElementById(id);
 let clave = sessionStorage.getItem('af-clave') || '';
 let datos = null;
-const CORTO = { email: 'Correo', nombre: 'Jugador/a', edad: 'Edad', anio: 'Año nac.', telefono: 'Teléfono apoderado/a', sede: 'Sede', dudas: 'Dudas o consultas' };
+const CORTO = { email: 'Correo', nombre: 'Jugador/a', edad: 'Edad', anio: 'Año nac.', telefono: 'Teléfono apoderado/a', sede: 'Sede', oferta: 'Oferta 133.000', dudas: 'Dudas o consultas' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 async function cargar() {
