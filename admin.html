@@ -46,6 +46,7 @@ tr:hover td { background: rgba(255,46,147,.05); }
 td a { color: #fff; }
 .vacio { padding: 50px 20px; text-align: center; color: #999; }
 [hidden] { display: none !important; }
+.aviso { margin-bottom: 16px; padding: 14px 18px; border-radius: 14px; background: rgba(255,170,0,.1); border: 1px solid rgba(255,170,0,.45); color: #ffd27a; font-size: .9rem; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -67,6 +68,7 @@ td a { color: #fff; }
         <button class="btn sec" id="salir"><i class="fas fa-right-from-bracket"></i>Salir</button>
       </div>
     </div>
+    <p class="aviso" id="aviso" hidden></p>
     <input class="search" id="buscar" placeholder="Buscar por nombre, correo o teléfono…">
     <div class="wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
   </section>
@@ -85,6 +87,8 @@ async function cargar() {
   datos = await r.json();
   $('login').hidden = true; $('panel').hidden = false;
   pintar();
+  $('aviso').hidden = !(datos.total > datos.filas.length);
+  $('aviso').innerHTML = `<i class="fas fa-triangle-exclamation"></i> Hay <b>${datos.total}</b> inscripciones guardadas, pero Vercel está bloqueando su lectura (${esc((datos.errores || [])[0] || 'error')}). No se han perdido.`;
 }
 function pintar() {
   const q = $('buscar').value.trim().toLowerCase();

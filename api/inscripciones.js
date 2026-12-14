@@ -30,8 +30,9 @@ export default async function handler(req, res) {
   } while (cursor);
 
   const filas = [];
+  const errores = [];
   for (let i = 0; i < blobs.length; i += 20) {
-    const parte = await Promise.all(blobs.slice(i, i + 20).map(b => leer(b.pathname).catch(() => null)));
+    const parte = await Promise.all(blobs.slice(i, i + 20).map(b => leer(b.pathname).catch(e => { errores.push(String(e && e.message || e)); return null; })));
     filas.push(...parte.filter(Boolean));
   }
   filas.sort((a, b) => a.fecha.localeCompare(b.fecha));
@@ -44,5 +45,5 @@ export default async function handler(req, res) {
     res.setHeader('Content-Disposition', 'attachment; filename="inscripciones-verano-2027.csv"');
     return res.status(200).send('﻿' + lineas.join('\r\n'));
   }
-  return res.status(200).json({ ok: true, campos: CAMPOS, filas: filas.map(f => ({ ...f, fechaTexto: fechaChile(f.fecha) })) });
+  return res.status(200).json({ ok: true, errores: errores.slice(0, 3), total: blobs.length, campos: CAMPOS, filas: filas.map(f => ({ ...f, fechaTexto: fechaChile(f.fecha) })) });
 }
